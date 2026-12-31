@@ -1,3 +1,4 @@
+
 name: Hello World
 
 on:
@@ -16,21 +17,22 @@ jobs:
       - name: Print message
         run: echo "Hello World! My first GitHub Actions workflow"
 
-      run-pytest:
-      runs-on: ubuntu-latest
+  run-pytest:
+    runs-on: ubuntu-latest
 
-      steps: 
+    steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        - name: Setup Python
-          uses: actions/setup-python@v4
-          with:
-          python-version: 3.9
-         - name: Install dependencies
-           run: |
-             python -n pip install --upgrade pip
-             pip install pytest
-            - name: Run testcases
-             run: pytest
-  
-      
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      - name: Run testcases
+        run: pytest
