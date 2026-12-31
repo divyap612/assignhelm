@@ -1,0 +1,12 @@
+name: Hello world
+on: 
+   push:
+     branches:
+       -main 
+       jobs:
+     first-hello-world-job: 
+     runs-on: ubuntu-latest
+     steps:
+     - name: Checkout code
+       users: actions/checkouts@v3
+       name: print message
